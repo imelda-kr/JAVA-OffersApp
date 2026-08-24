@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body class="bg-background p-10">
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto max-w-4xl">
+    <div class="flex gap-10">
+        <div class="w-1/3 bg-card p-6 rounded-3xl border border-border shadow-sm h-fit">
+            <div class="w-24 h-24 bg-accent rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👤</div>
+            <h3 class="text-center font-bold text-xl">Admin User</h3>
+            <p class="text-center text-muted-foreground text-sm mb-6">admin@offersapp.com</p>
+            <nav class="space-y-2">
+                <a href="#" class="block p-3 bg-primary text-white rounded-xl font-medium">Personal Info</a>
+                <a href="#" class="block p-3 hover:bg-muted rounded-xl transition-all">Security</a>
+                <form th:action="@{/logout}" method="post" class="shadow-none p-0">
+                    <button type="submit" class="w-full text-left p-3 text-destructive hover:bg-destructive/10 rounded-xl transition-all">Logout</button>
+                </form>
+            </nav>
+        </div>
+
+        <div class="flex-1 bg-card p-8 rounded-3xl border border-border shadow-sm">
+            <h2 class="text-2xl font-bold mb-6">Personal Information</h2>
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <p class="text-xs font-bold text-muted-foreground uppercase">Full Name</p>
+                    <p class="text-lg font-medium border-b border-border py-2">Ivan Horvat</p>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-muted-foreground uppercase">Company</p>
+                    <p class="text-lg font-medium border-b border-border py-2">Tech Solutions d.o.o.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

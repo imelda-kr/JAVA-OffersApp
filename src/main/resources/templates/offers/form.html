@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Offer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-background p-10">
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto max-w-2xl">
+    <div class="bg-card p-8 rounded-[2.5rem] border border-border shadow-xl">
+
+        <div class="flex items-center gap-4 mb-8">
+            <div class="bg-primary text-white p-3 rounded-2xl text-2xl">📄</div>
+            <div>
+                <h2 class="text-2xl font-bold">Create New Offer</h2>
+                <p class="text-muted-foreground text-sm">Step 1: Basic Information</p>
+            </div>
+        </div>
+
+        <form th:action="@{/offers/create}" th:object="${offer}" method="post" class="space-y-6 shadow-none p-0">
+
+            <div>
+                <label class="block text-sm font-bold mb-2">Select Client</label>
+                <div class="relative">
+                    <select th:field="*{clientId}" required
+                            class="w-full p-4 rounded-xl border border-border bg-muted/20 outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer transition-all">
+                        <option value="" disabled selected>Search and select a client...</option>
+                        <option th:each="client : ${clients}"
+                                th:value="${client.idClient}"
+                                th:text="${client.nameClient}">
+                        </option>
+                    </select>
+                    <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-muted-foreground">
+                        ▼
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="currency" class="block text-sm font-bold mb-2">Currency</label>
+                <div class="relative">
+                    <select id="currency" th:field="*{currency}" required
+                            class="w-full p-4 rounded-xl border border-border bg-muted/20 outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer transition-all">
+                        <option value="EUR">EUR - Euro (€)</option>
+                        <option value="USD">USD - US Dollar ($)</option>
+                        <option value="GBP">GBP - British Pound (£)</option>
+                        <option value="CHF">CHF - Swiss Franc (CHF)</option>
+                        <option value="RSD">RSD - Serbian Dinar (din.)</option>
+                        <option value="BAM">BAM - Bosnian Mark (KM)</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-muted-foreground">
+                        ▼
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex gap-4">
+                <button type="submit"
+                        class="flex-1 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">
+                    Continue to Items
+                </button>
+
+                <a th:href="@{/offers}"
+                   class="flex-1 bg-gray-100 text-gray-700 text-center py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition-all border border-gray-200">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:insert="~{fragments/footer :: footer}"></div>
+</body>
+</html>

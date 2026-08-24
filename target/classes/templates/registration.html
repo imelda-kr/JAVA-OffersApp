@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Login - OffersApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body class="bg-muted/30 flex items-center justify-center min-h-screen p-6">
+
+<div class="w-full max-w-md">
+    <div class="text-center mb-8">
+        <div
+                class="bg-primary text-white w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-lg">
+            📄
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight">Welcome Back</h1>
+        <p class="text-muted-foreground mt-2">Sign in to your OffersApp account</p>
+    </div>
+
+    <div class="bg-card p-10 rounded-[2.5rem] border border-border shadow-2xl">
+        <form th:action="@{/login}" method="post" class="space-y-6 shadow-none p-0">
+            <div>
+                <label class="block text-sm font-bold mb-2">Email Address</label>
+                <input type="email" name="username" placeholder="you@company.com"
+                       class="w-full p-4 rounded-xl border border-border bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all">
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-2">Password</label>
+                <input type="password" name="password" placeholder="••••••••"
+                       class="w-full p-4 rounded-xl border border-border bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all">
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded border-gray-300"> Remember me
+                </label>
+                <a href="#" class="text-blue-600 font-bold hover:underline">Forgot password?</a>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 shadow-lg shadow-primary/20 transition-all">
+                Sign In
+            </button>
+        </form>
+
+        <div class="mt-8 text-center text-sm">
+            <p class="text-muted-foreground">Don't have an account?
+                <a th:href="@{/register}" class="text-blue-600 font-bold hover:underline">Create account</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

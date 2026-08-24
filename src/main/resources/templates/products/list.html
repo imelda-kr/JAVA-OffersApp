@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-background text-foreground p-10">
+
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto max-w-6xl">
+
+    <div class="mb-10 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-bold">Products / Services</h1>
+            <p class="text-muted-foreground">Manage your product catalog and service pricing</p>
+        </div>
+        <a th:href="@{/products/new}"
+           class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-white hover:text-blue-600 border-2 border-blue-600 transition-all shadow-lg shadow-blue-200">
+            + Add New Product
+        </a>
+    </div>
+
+    <div class="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-muted/50 text-muted-foreground uppercase text-xs font-semibold">
+            <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">Name</th>
+                <th class="p-4">Unit</th>
+                <th class="p-4">Price</th>
+                <th class="p-4">Category</th>
+                <th class="p-4 text-right">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+            <tr th:each="product : ${products}" class="hover:bg-muted/20 transition-colors">
+                <td class="p-4 text-sm text-muted-foreground" th:text="${product.idProduct}"></td>
+                <td class="p-4 font-medium" th:text="${product.productName}"></td>
+                <td class="p-4 text-sm" th:text="${product.measureUnit}"></td>
+                <td class="p-4 font-bold text-primary" th:text="'€' + ${product.price}"></td>
+                <td class="p-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-accent text-accent-foreground"
+                                  th:text="${product.category}">
+                            </span>
+                </td>
+                <td class="p-4">
+                    <div class="flex items-center justify-end gap-4 w-full">
+
+                        <a th:href="@{/products/edit/{id}(id=${product.idProduct})}"
+                           class="text-blue-600 hover:underline text-sm font-medium leading-none">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/products/delete/{id}(id=${product.idProduct})}"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to delete this product?');"
+                              class="inline-flex items-center m-0 p-0 bg-transparent shadow-none border-none">
+                            <button type="submit"
+                                    class="text-red-600 hover:text-red-800 text-sm font-medium bg-transparent p-0 border-none cursor-pointer leading-none">
+                                Delete
+                            </button>
+                        </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(products)}"
+         class="text-center py-20 bg-card rounded-2xl border border-dashed border-border mt-6">
+        <p class="text-muted-foreground">No products found. Start by adding a new one!</p>
+    </div>
+
+</div>
+</body>
+
+</html>

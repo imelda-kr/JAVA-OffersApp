@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Clients</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body class="bg-background p-10">
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto max-w-6xl">
+    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold">Clients</h1>
+            <p class="text-muted-foreground">Manage your client database</p>
+        </div>
+        <a th:href="@{/clients/new}" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-white hover:text-blue-600 border-2 border-blue-600 transition-all shadow-lg shadow-blue-200">+
+            Add New Client</a>
+    </div>
+
+    <div class="bg-card p-6 rounded-2xl border border-border shadow-sm mb-10 border-l-4 border-l-blue-500">
+        <p class="text-muted-foreground text-sm uppercase font-bold">Total Clients</p>
+        <h3 class="text-3xl font-bold" th:text="${clients.size()}">0</h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div th:each="client : ${clients}"
+             class="bg-card p-6 rounded-3xl border border-border shadow-sm hover:shadow-md transition-shadow relative">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-xl font-bold text-primary" th:text="${client.nameClient}">Client Name</h4>
+                <div class="flex gap-2">
+                    <a th:href="@{/clients/edit/{id}(id=${client.idClient})}"
+                       class="text-blue-500 hover:text-blue-700">✎</a>
+                    <form th:action="@{/clients/delete/{id}(id=${client.idClient})}" method="post"
+                          class="inline shadow-none p-0">
+                        <button type="submit" class="text-red-500 hover:text-red-700 bg-transparent p-0">🗑</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-sm text-muted-foreground">
+                <p class="flex items-center gap-2">✉️ <span th:text="${client.email}">email@company.com</span></p>
+                <p class="flex items-center gap-2">📞 <span th:text="${client.phone}">+1 (555) 000-000</span></p>
+                <div class="pt-4 border-t border-border mt-4">
+                    <p class="text-xs uppercase font-bold text-gray-400">Address</p>
+                    <p th:text="${client.address}">Street Name 123, City</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

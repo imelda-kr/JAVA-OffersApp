@@ -1,0 +1,263 @@
+/* ===== RESET & BASE ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2933;
+    padding: 40px;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+h2 {
+    margin: 20px 0 10px;
+}
+
+
+
+/* ===== LINKS & BUTTONS ===== */
+a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+th {
+    background-color: #f1f5f9;
+    text-align: left;
+    padding: 14px;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+/* ===== FORMS ===== */
+form {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* ===== UTIL ===== */
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    padding: 14px 32px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+}
+
+.nav-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 14px;
+}
+
+.nav-links a {
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #1e40af;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ===== STATUS DROPDOWN ===== */
+
+.status-dropdown {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Arrow custom */
+.status-dropdown {
+    background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 30px;
+}
+
+
+/* Status colors */
+.status-dropdown.DRAFT {
+    background-color: #6b7280;
+}
+
+.status-dropdown.SENT {
+    background-color: #2563eb;
+}
+
+.status-dropdown.ACCEPTED {
+    background-color: #16a34a;
+}
+
+.status-dropdown.REJECTED {
+    background-color: #dc2626;
+}
+
+
+
+/* Locked button */
+.btn-locked {
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    color: white;
+}
+
+/*dropdown za proizvode*/
+.product-dropdown {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.product-dropdown:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #fff;
+}

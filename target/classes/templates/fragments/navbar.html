@@ -1,0 +1,46 @@
+<div th:fragment="navbar"
+     class="sticky top-0 z-50 bg-white/80 backdrop-blur-md py-4 px-10 mb-10 flex justify-between items-center border-b-[3px]"
+     style="border-image: linear-gradient(to right, #e2e8f0, #475569, #e2e8f0) 1;">
+
+    <div class="flex items-center gap-12">
+        <a th:href="@{/offers}" class="flex items-center gap-3 group">
+            <img th:src="@{/images/sigon-logo.jpg}" alt="Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform">
+            <span class="text-2xl font-black tracking-tighter flex">
+                <span style="color: #0099ff;">Easy</span><span style="color: #475569;">Offer</span>
+            </span>
+        </a>
+
+        <nav class="hidden md:flex gap-8">
+            <a th:href="@{/offers}" class="group flex flex-col items-center">
+                <span class="text-sm font-extrabold text-slate-600 group-hover:text-[#0099ff] transition-colors uppercase tracking-widest">Offers</span>
+                <span class="h-1 w-1 rounded-full bg-[#0099ff] opacity-0 group-hover:opacity-100 transition-all mt-1"></span>
+            </a>
+            <a th:href="@{/clients}" class="group flex flex-col items-center">
+                <span class="text-sm font-extrabold text-slate-600 group-hover:text-[#0099ff] transition-colors uppercase tracking-widest">Clients</span>
+                <span class="h-1 w-1 rounded-full bg-[#0099ff] opacity-0 group-hover:opacity-100 transition-all mt-1"></span>
+            </a>
+            <a th:href="@{/products}" class="group flex flex-col items-center">
+                <span class="text-sm font-extrabold text-slate-600 group-hover:text-[#0099ff] transition-colors uppercase tracking-widest">Products</span>
+                <span class="h-1 w-1 rounded-full bg-[#0099ff] opacity-0 group-hover:opacity-100 transition-all mt-1"></span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="flex items-center gap-6">
+        <div class="relative group">
+            <button class="flex items-center gap-3 bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold text-xs hover:bg-[#0099ff] transition-all shadow-lg shadow-slate-200">
+                <span>MY ACCOUNT</span>
+                <div class="flex items-center gap-1 bg-white/10 px-2 py-0.5 rounded text-[9px]">
+                    <span class="opacity-70">LOGO</span>
+                    <span>🔒</span>
+                </div>
+            </button>
+
+            <div class="absolute right-0 top-full mt-2 w-48 bg-white border border-slate-100 p-3 rounded-xl shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all">
+                <p class="text-[10px] text-slate-500 leading-tight">
+                    <span class="font-bold text-[#0099ff]">Premium feature:</span> Upload your company logo to appear on PDF offers.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

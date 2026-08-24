@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Offers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Ključni popravak: Poništavamo padding i shadow koji style.css dodaje svakoj formi unutar tablice */
+        .table-form { background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; max-width: none !important; border: none !important; }
+        .status-select { width: 100%; min-width: 120px; text-align-last: center; }
+    </style>
+</head>
+
+<body class="bg-[#f4f6f9] text-foreground p-10">
+
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto max-w-6xl ">
+    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-black tracking-tight text-slate-900">Offers</h1>
+            <p class="text-slate-500">Manage and track all your business offers</p>
+        </div>
+        <a th:href="@{/offers/new}"
+           class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-white hover:text-blue-600 border-2 border-blue-600 transition-all shadow-lg shadow-blue-200">
+            + New Offer
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between items-center">
+            <div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Total Offers</p>
+                <h3 class="text-3xl font-black text-slate-800" th:text="${offers.size()}">0</h3>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-2xl text-blue-600 text-xl">📄</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between items-center border-l-4 border-l-green-500">
+            <div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Accepted</p>
+                <h3 class="text-3xl font-black text-slate-800" th:text="${acceptedCount}">0</h3>
+            </div>
+            <div class="bg-green-50 p-4 rounded-2xl text-green-600 text-xl">✅</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex justify-between items-center border-l-4 border-l-blue-600">
+            <div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Total Value</p>
+                <h3 class="text-3xl font-black text-slate-800"
+                    th:text="'€' + ${#numbers.formatDecimal(totalValueEur, 1, 'POINT', 2, 'COMMA')}">
+                    €0.00
+                </h3>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-2xl text-blue-600 text-xl">💰</div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-xl">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] font-black tracking-widest border-b border-slate-100">
+            <tr>
+                <th class="p-6">Offer Number</th>
+                <th class="p-6">Client</th>
+                <th class="p-6 text-center">Status</th>
+                <th class="p-6">Total Price</th>
+                <th class="p-6 text-right">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+            <tr th:each="offer : ${offers}" class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-700" th:text="'OFF-' + ${offer.idOffer}"></td>
+                <td class="p-6 text-slate-600 font-medium" th:text="${offer.client.nameClient}"></td>
+                <td class="p-6">
+                    <form th:action="@{/offers/{id}/status(id=${offer.idOffer})}" method="post" class="table-form">
+                        <select name="status"
+                                class="status-select appearance-none px-4 py-2 rounded-full text-[10px] font-black uppercase cursor-pointer transition-all border-none"
+                                th:classappend="${offer.status.name() == 'ACCEPTED' ? 'bg-green-500 text-white' :
+                                                 offer.status.name() == 'REJECTED' ? 'bg-red-500 text-white' :
+                                                 offer.status.name() == 'SENT' ? 'bg-blue-600 text-white' : 'bg-slate-400 text-white'}"
+                                onchange="this.form.submit()"
+                                th:disabled="${offer.status.name() == 'ACCEPTED' || offer.status.name() == 'REJECTED'}">
+                            <option th:each="s : ${statuses}"
+                                    th:value="${s}"
+                                    th:text="${s}"
+                                    th:selected="${s == offer.status}"></option>
+                        </select>
+                    </form>
+                </td>
+                <td class="p-6 font-black text-slate-900" th:text="|${offer.offerTotalPrice} ${offer.currency}|"></td>
+                <td class="p-6">
+                    <div class="flex gap-3 items-center justify-end">
+                        <a th:if="${offer.status.name() != 'ACCEPTED' && offer.status.name() != 'REJECTED'}"
+                           th:href="@{/offers/{id}(id=${offer.idOffer})}"
+                           class="text-blue-600 hover:underline text-sm font-bold">Edit</a>
+
+                        <form th:action="@{/offers/{id}/copy(id=${offer.idOffer})}" method="post" class="table-form m-0 p-0 shadow-none bg-transparent inline">
+                            <button type="submit" class="text-slate-400 hover:text-blue-600 transition-colors" title="Copy Offer">
+                                📋 Copy
+                            </button>
+                        </form>
+
+                        <form th:if="${offer.status.name() == 'DRAFT'}"
+                              th:action="@{/offers/{id}/delete(id=${offer.idOffer})}"
+                              method="post"
+                              class="table-form m-0 p-0 shadow-none bg-transparent inline"
+                              onsubmit="return confirm('Delete this draft offer?');">
+
+                            <button type="submit"
+                                    class="text-red-600 hover:underline text-sm font-bold">
+                                Delete
+                            </button>
+
+                        </form>
+
+                        <a th:href="@{/offers/{id}/pdf(id=${offer.idOffer})}"
+                           class="text-slate-500 hover:text-primary text-sm">📥PDF</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
